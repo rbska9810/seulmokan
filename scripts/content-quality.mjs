@@ -12,7 +12,7 @@ export const coreSlugs=new Set([
   'loan-calculator','compound-interest-calculator','wage-converter','date-calculator','timezone-converter',
   'severance-pay-calculator','area-converter','my-ip','pomodoro-timer','work-countdown',
   'unit-converter','password-generator',
-  'unix-timestamp-converter','lunch-worldcup',
+  'unix-timestamp-converter','lunch-worldcup','typing-speed-test',
   'buy-or-not-calculator','resignation-letter-maker','power-of-attorney-maker','simple-receipt-maker',
   'transaction-statement-maker','certified-content-letter-maker','employment-contract-maker','message-template-bank',
   'interview-question-planner','cover-letter-helper','one-minute-introduction-builder',
