@@ -42,6 +42,6 @@
 /* 설명 글 감추기 (도구 페이지의 안내문·배지, 가이드 링크) */
 .tool-guide,.hero:has(+.layout) :is(.lead,.badges,.eyebrow),header a[href$="insights/"],footer a[href$="insights/"],footer a[href$="guide/"]{display:none}
 
-/* 로고: 파란 영문 글자만. 홈은 배너에 로고가 있으니 상단 로고를 감춘다 */
+/* 로고: 파란 영문 글자만. 상단 가운데 메뉴는 감춘다 */
 .brand,.home-hero .home-logo{color:var(--brand);letter-spacing:.06em}
-body:has(.home-hero) .brand{visibility:hidden}
+.navlinks{display:none}
