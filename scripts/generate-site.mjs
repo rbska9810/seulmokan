@@ -3,7 +3,7 @@ import {coreSlugs,qualityArticle,insights} from './content-quality.mjs';
 import {extraQuality} from './content-quality-extra.mjs';
 import {applyQuality} from './apply-quality.mjs';
 const root=path.resolve(import.meta.dirname,'..');
-const assetVersion='20261224';
+const assetVersion='20261224-2';
 process.once('beforeExit',()=>{
   for(const [slug] of tools){
     const file=path.join(root,'tools',slug,'index.html');
