@@ -26,3 +26,6 @@
 
 /* 멀티플레이 게임 카드의 시작 버튼 */
 .quality-card>.game-start{display:inline-block;margin-top:1rem;font-style:normal;font-size:.92rem;color:#fff}
+
+/* 홈 배너: 로고만 */
+.home-hero{padding:2.2rem 0}.home-hero .wrap{padding-top:0;padding-bottom:0}.home-hero .home-logo{display:flex;justify-content:center;align-items:center;gap:.7rem;margin:0;font-size:2rem;line-height:1;letter-spacing:-.03em}
