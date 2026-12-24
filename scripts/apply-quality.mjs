@@ -79,12 +79,12 @@ const doc=(title,description,url,depth,body,schemaType='Article',dates={})=>{
 
 // 별도 서버(Cloudflare)에서 돌아가는 멀티플레이 게임. 쓸모칸에는 소개와 시작 링크만 둔다.
 const partyGames=[
-  ['nakseo','낙서한판','최대 10명','한 명이 그리면 나머지가 채팅으로 맞히는 그림 퀴즈입니다.'],
-  ['mafia','마피아','4–10명','사회자 없이 밤낮과 투표가 알아서 진행되는 마피아 게임입니다.'],
-  ['liar','라이어한판','3–10명','제시어를 모르는 단 한 명의 라이어를 찾아내는 게임입니다.']
+  ['nakseo','낙서한판','최대 10명','그림 맞히기'],
+  ['mafia','마피아','4–10명','사회자 없는 마피아'],
+  ['liar','라이어한판','3–10명','라이어 찾기']
 ];
 const gamesUpdated='2026-12-24';
-const gameCard=([id,title,players,desc],heading='h3')=>`<a class="quality-card game-card" href="https://${id}.seulmokan.com/"><span>친구랑 링크로 · ${players}</span><${heading}>${title}</${heading}><p>${desc}</p><i class="btn game-start">게임 시작 →</i></a>`;
+const gameCard=([id,title,players,desc],heading='h3')=>`<a class="quality-card game-card" href="https://${id}.seulmokan.com/"><span>친구랑 · ${players}</span><${heading}>${title}</${heading}><p>${desc}</p><i class="btn game-start">게임 시작 →</i></a>`;
 
 export function applyQuality({root,base,tools,infoPages,notes,guideDetails,esc}){
   const bySlug=new Map(tools.map(tool=>[tool[0],tool]));
@@ -143,7 +143,7 @@ export function applyQuality({root,base,tools,infoPages,notes,guideDetails,esc})
   const categories=[...new Set(tools.filter(t=>coreSlugs.has(t[0])).map(t=>t[2]))].sort((a,b)=>{const ai=categoryPriority.indexOf(a),bi=categoryPriority.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)});
   const tile=([slug,title,,desc])=>`<a class="tile tool-result" data-search="${title} ${desc}" href="./tools/${slug}/">${title}</a>`;
   const directory=categories.map(cat=>{const list=tools.filter(t=>coreSlugs.has(t[0])&&t[2]===cat),games=cat==='미니게임'?partyGames:[];return `<section class="cat"><h2>${cat} <small>${list.length+games.length}개</small></h2><div class="tiles">${games.map(([id,title])=>`<a class="tile tool-result" data-search="${title} 친구 게임" href="https://${id}.seulmokan.com/">${title}</a>`).join('')}${list.map(tile).join('')}</div></section>`}).join('');
-  const homeBody=`<main><section class="home-hero"><div class="wrap"><h1 class="home-logo"><span class="mark">ㅆ</span>쓸모칸</h1></div></section><div class="wrap home-main"><section id="play"><h2 class="home-title">친구랑 링크로 같이 하는 게임</h2><div class="games">${partyGames.map(g=>gameCard(g)).join('')}</div></section><section id="tools"><label class="directory-search"><input id="tool-search" type="search" placeholder="도구 검색" aria-label="도구 검색"></label>${directory}<p class="lab-link"><a href="./lab/">운세·미니게임 더 보기 →</a></p></section></div></main><script>document.getElementById('tool-search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.tool-result').forEach(x=>x.hidden=!x.dataset.search.toLowerCase().includes(q));document.querySelectorAll('.cat').forEach(c=>c.hidden=!c.querySelector('.tool-result:not([hidden])'));});</script>`;
+  const homeBody=`<main><section class="home-hero"><div class="wrap"><h1 class="home-logo"><span class="mark">ㅆ</span>쓸모칸</h1></div></section><div class="wrap home-main"><section id="play"><h2 class="home-title">친구랑 링크로</h2><div class="games">${partyGames.map(g=>gameCard(g)).join('')}</div></section><section id="tools"><label class="directory-search"><input id="tool-search" type="search" placeholder="도구 검색" aria-label="도구 검색"></label>${directory}<p class="lab-link"><a href="./lab/">운세·미니게임 더 보기 →</a></p></section></div></main><script>document.getElementById('tool-search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.tool-result').forEach(x=>x.hidden=!x.dataset.search.toLowerCase().includes(q));document.querySelectorAll('.cat').forEach(c=>c.hidden=!c.querySelector('.tool-result:not([hidden])'));});</script>`;
   fs.writeFileSync(path.join(root,'index.html'),doc('쓸모칸 — 무료 온라인 도구','계산, 이미지, 문서 작업을 설치 없이 처리하고 입력 예시와 결과 해석까지 확인하는 무료 온라인 도구 모음입니다.',base,0,homeBody,'WebSite',{modified:gamesUpdated}).replace('<meta property="og:type" content="article">','<meta property="og:type" content="website">').replace('site.css?v=20261012-1','site.css?v=20261224-3'));
 
   const privacy=path.join(root,'privacy','index.html');
