@@ -23,3 +23,6 @@
 .guide-links{display:flex;flex-direction:column;gap:.45rem;margin-top:1.6rem;padding:1rem 1.15rem;border-radius:14px;background:var(--soft)}
 .lab-link{margin-top:1.4rem;color:var(--muted);font-size:.92rem}
 @media(max-width:720px){.article-table{font-size:.86rem}.article-table th,.article-table td{padding:.55rem .6rem}}
+
+/* 멀티플레이 게임 카드의 시작 버튼 */
+.quality-card>.game-start{display:inline-block;margin-top:1rem;font-style:normal;font-size:.92rem;color:#fff}
