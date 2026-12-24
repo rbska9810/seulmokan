@@ -11,6 +11,7 @@ const siteUpdated='2026-10-13';
 const koDate=d=>{const [y,m,day]=d.split('-').map(Number);return `${y}년 ${m}월 ${day}일`};
 
 const cleanHead=html=>html
+  .replace(/<span class="mark">ㅆ<\/span>쓸모칸/g,'<span class="mark">S</span>SEULMOKAN')
   .replace(/<meta name="keywords"[^>]*>/gi,'')
   .replace(/<script[^>]+pagead2\.googlesyndication\.com[\s\S]*?<\/script>/gi,'')
   .replace(/<aside class="ad"[^>]*>[\s\S]*?<\/aside>/gi,'')
