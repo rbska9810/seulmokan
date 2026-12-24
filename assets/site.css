@@ -27,5 +27,17 @@
 /* 멀티플레이 게임 카드의 시작 버튼 */
 .quality-card>.game-start{display:inline-block;margin-top:1rem;font-style:normal;font-size:.92rem;color:#fff}
 
-/* 홈 배너: 로고만 */
+/* 홈: 로고 배너, 게임, 도구 타일 */
 .home-hero{padding:2.2rem 0}.home-hero .wrap{padding-top:0;padding-bottom:0}.home-hero .home-logo{display:flex;justify-content:center;align-items:center;gap:.7rem;margin:0;font-size:2rem;line-height:1;letter-spacing:-.03em}
+.home-main{padding-top:1.8rem}.home-title,.cat h2{font-size:1.1rem;margin:0 0 .8rem}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.game-card{display:flex;flex-direction:column;align-items:flex-start}.game-card>.game-start{margin-top:auto}.game-card p{margin-bottom:1rem}
+#tools{margin-top:2.5rem}.directory-search{margin:0 0 2rem}.directory-search input{margin:0}
+.cat{margin-bottom:2rem}.cat h2 small{font-weight:500;color:var(--muted);margin-left:.3rem}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.tile{display:flex;align-items:center;min-height:3.4rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;font-weight:700;font-size:.92rem;line-height:1.35}
+.tile:hover{border-color:var(--brand);color:var(--brand)}.tile[hidden],.cat[hidden]{display:none}
+.lab-link a{color:var(--muted);font-size:.9rem}
+@media(max-width:850px){.games{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 설명 글 감추기 (도구 페이지의 안내문·배지, 가이드 링크) */
+.tool-guide,.hero:has(+.layout) :is(.lead,.badges,.eyebrow),header a[href$="insights/"],footer a[href$="insights/"],footer a[href$="guide/"]{display:none}
