@@ -49,3 +49,6 @@
 /* 로고: 파란 영문 글자만. 상단 가운데 메뉴는 감춘다 */
 .brand,.home-hero .home-logo{color:var(--brand);letter-spacing:.06em}
 .navlinks{display:none}
+
+/* 혼자서도 할 수 있는 게임 표시 */
+.quality-card .solo{display:inline-block;margin-left:.35rem;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--brand);font-size:.75rem;font-weight:800;white-space:nowrap}.dark .quality-card .solo{color:#c7d2fe}
