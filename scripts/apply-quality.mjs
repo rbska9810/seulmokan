@@ -101,7 +101,9 @@ const gameUrl=id=>id.startsWith('https://')?id:`https://${id}.seulmokan.com/`;
 const soloGames=new Set(['오목한판','바둑한판','숫자야구','길막기','알까기한판','함대한판']);
 const playButton=`<a class="btn play-btn" href="https://play.seulmokan.com/">친구랑 게임하기 →</a>`;
 const gamesUpdated='2026-12-25';
-const gameCard=([id,title,players,desc],heading='h3')=>`<a class="quality-card game-card" href="${gameUrl(id)}"><span>친구랑 · ${players}${soloGames.has(title)?' <small class="solo">혼자도 돼</small>':''}</span><${heading}>${title}</${heading}><p>${desc}</p><i class="btn game-start">게임 시작 →</i></a>`;
+// 썸네일 파일 이름: 서브도메인 또는 주소의 마지막 경로
+const thumbId=id=>id.startsWith('https://')?id.split('/').at(-2):id;
+const gameCard=([id,title,players,desc],heading='h3',prefix='./')=>`<a class="quality-card game-card" href="${gameUrl(id)}"><img class="game-thumb" src="${prefix}assets/game-thumbs/${thumbId(id)}.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span>친구랑 · ${players}${soloGames.has(title)?' <small class="solo">혼자도 돼</small>':''}</span><${heading}>${title}</${heading}><p>${desc}</p><i class="btn game-start">게임 시작 →</i></a>`;
 
 export function applyQuality({root,base,tools,infoPages,notes,guideDetails,esc}){
   const bySlug=new Map(tools.map(tool=>[tool[0],tool]));
@@ -152,16 +154,16 @@ export function applyQuality({root,base,tools,infoPages,notes,guideDetails,esc})
   fs.writeFileSync(path.join(root,'updates','index.html'),doc('업데이트 기록','쓸모칸 도구와 활용 가이드의 변경 내용, 검수 방식과 오류 제보 방법을 날짜별로 공개합니다.',base+'updates/',1,updatesBody,'Article',{modified:gamesUpdated}));
 
   const labTools=tools.filter(t=>!coreSlugs.has(t[0]));
-  const labBody=`<main class="wrap"><div class="crumb"><a href="../">홈</a> / 실험실</div><section class="hero"><div class="eyebrow">LAB</div><h1>쓸모칸 실험실</h1></section><section id="play"><div class="play-head"><h2 class="home-title">친구랑 링크로</h2>${playButton}</div><div class="games">${partyGames.map(g=>gameCard(g,'h2')).join('')}</div></section><section class="tool-directory">${[...labTools].sort((a,b)=>(b[2]==='미니게임')-(a[2]==='미니게임')).map(([slug,title,cat,desc])=>`<a class="quality-card" href="../tools/${slug}/"><span>${cat}</span><h2>${title}</h2></a>`).join('')}</section></main>`;
+  const labBody=`<main class="wrap"><div class="crumb"><a href="../">홈</a> / 실험실</div><section class="hero"><div class="eyebrow">LAB</div><h1>쓸모칸 실험실</h1></section><section id="play"><div class="play-head"><h2 class="home-title">친구랑 링크로</h2>${playButton}</div><div class="games">${partyGames.map(g=>gameCard(g,'h2','../')).join('')}</div></section><section class="tool-directory">${[...labTools].sort((a,b)=>(b[2]==='미니게임')-(a[2]==='미니게임')).map(([slug,title,cat,desc])=>`<a class="quality-card" href="../tools/${slug}/"><span>${cat}</span><h2>${title}</h2></a>`).join('')}</section></main>`;
   let labHtml=doc('쓸모칸 실험실','보완 중인 유틸리티와 미니게임을 모은 쓸모칸 실험실입니다.',base+'lab/',1,labBody,'CollectionPage').replace('index,follow,max-image-preview:large','noindex,follow');
-  fs.mkdirSync(path.join(root,'lab'),{recursive:true});fs.writeFileSync(path.join(root,'lab','index.html'),labHtml.replace('site.css?v=20261012-1','site.css?v=20261225-2'));
+  fs.mkdirSync(path.join(root,'lab'),{recursive:true});fs.writeFileSync(path.join(root,'lab','index.html'),labHtml.replace('site.css?v=20261012-1','site.css?v=20261226'));
 
   const categoryPriority=['미니게임','일상·사무','텍스트·문서','퍼블리싱·프론트엔드','취업 준비','서식·문서 생성','기타 유틸리티','운세·재미'];
   const categories=[...new Set(tools.filter(t=>coreSlugs.has(t[0])).map(t=>t[2]))].sort((a,b)=>{const ai=categoryPriority.indexOf(a),bi=categoryPriority.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)});
   const tile=([slug,title,,desc])=>`<a class="tile tool-result" data-search="${title} ${desc}" href="./tools/${slug}/">${title}</a>`;
   const directory=categories.map(cat=>{const list=tools.filter(t=>coreSlugs.has(t[0])&&t[2]===cat),games=cat==='미니게임'?partyGames:[];return `<section class="cat"><h2>${cat} <small>${list.length+games.length}개</small></h2><div class="tiles">${games.map(([id,title])=>`<a class="tile tool-result" data-search="${title} 친구 게임" href="${gameUrl(id)}">${title}</a>`).join('')}${list.map(tile).join('')}</div></section>`}).join('');
   const homeBody=`<main><section class="home-hero"><div class="wrap"><h1 class="home-logo"><span class="mark">ㅆ</span>쓸모칸</h1></div></section><div class="wrap home-main"><section id="play"><div class="play-head"><h2 class="home-title">친구랑 링크로</h2>${playButton}</div><div class="games">${partyGames.map(g=>gameCard(g)).join('')}</div></section><section id="tools"><label class="directory-search"><input id="tool-search" type="search" placeholder="도구 검색" aria-label="도구 검색"></label>${directory}<p class="lab-link"><a href="./lab/">운세·미니게임 더 보기 →</a></p></section></div></main><script>document.getElementById('tool-search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.tool-result').forEach(x=>x.hidden=!x.dataset.search.toLowerCase().includes(q));document.querySelectorAll('.cat').forEach(c=>c.hidden=!c.querySelector('.tool-result:not([hidden])'));});</script>`;
-  fs.writeFileSync(path.join(root,'index.html'),doc('쓸모칸 — 무료 온라인 도구','계산, 이미지, 문서 작업을 설치 없이 처리하고 입력 예시와 결과 해석까지 확인하는 무료 온라인 도구 모음입니다.',base,0,homeBody,'WebSite',{modified:gamesUpdated}).replace('<meta property="og:type" content="article">','<meta property="og:type" content="website">').replace('site.css?v=20261012-1','site.css?v=20261225-2'));
+  fs.writeFileSync(path.join(root,'index.html'),doc('쓸모칸 — 무료 온라인 도구','계산, 이미지, 문서 작업을 설치 없이 처리하고 입력 예시와 결과 해석까지 확인하는 무료 온라인 도구 모음입니다.',base,0,homeBody,'WebSite',{modified:gamesUpdated}).replace('<meta property="og:type" content="article">','<meta property="og:type" content="website">').replace('site.css?v=20261012-1','site.css?v=20261226'));
 
   const privacy=path.join(root,'privacy','index.html');
   let privacyHtml=cleanHead(fs.readFileSync(privacy,'utf8'));
