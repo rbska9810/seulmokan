@@ -55,3 +55,7 @@
 
 /* 게임 카드 썸네일: 카드 안쪽 여백만큼 밖으로 빼서 너비를 꽉 채운다 */
 .game-card>.game-thumb{display:block;width:calc(100% + 2.6rem);max-width:none;height:auto;aspect-ratio:1200/630;margin:-1.3rem -1.3rem 1rem;border-radius:17px 17px 0 0}
+
+/* 홈 게임: 처음 8개만 보이고 버튼으로 펼친다 */
+.games.collapsed>.game-card:nth-child(n+9){display:none}.more-games{display:block;margin:1.2rem auto 0;min-width:220px}.more-games[hidden]{display:none}
+.game-card h2,.game-card h3{max-width:100%;overflow-wrap:anywhere}
